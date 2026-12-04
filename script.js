@@ -1,62 +1,110 @@
+// =====================================================
+// BOROBUDUR EXPLORE - script.js
+// JavaScript murni (Vanilla JS)
+// =====================================================
+
+// Tandai bahwa JavaScript aktif (dipakai CSS untuk animasi "reveal")
 document.documentElement.classList.add('js');
 
-document.addEventListener('DOMContentLoaded', () => {
-  const navbar = document.querySelector('#navbar');
-  const menuToggle = document.querySelector('#menuToggle');
-  const navMenu = document.querySelector('#navMenu');
-  const navLinks = document.querySelectorAll('.nav-link');
-  const sections = document.querySelectorAll('main section[id]');
+document.addEventListener('DOMContentLoaded', function () {
 
-  const initIcons = () => window.lucide?.createIcons();
+  // ---------- 1. Ambil elemen penting ----------
+  var navbar = document.getElementById('navbar');
+  var menuToggle = document.getElementById('menuToggle');
+  var navMenu = document.getElementById('navMenu');
+  var navLinks = document.querySelectorAll('.nav-link');
+  var sections = document.querySelectorAll('main section[id]');
+
+  // ---------- 2. Aktifkan ikon Lucide (jika CDN berhasil dimuat) ----------
+  function initIcons() {
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+  }
   initIcons();
+  // Script Lucide memakai "defer", jadi jalankan lagi setelah semua halaman termuat
   window.addEventListener('load', initIcons);
 
-  const updateNavbar = () => navbar.classList.toggle('scrolled', window.scrollY > 40);
+  // ---------- 3. Navbar sticky: berubah gelap saat digulir ----------
+  function updateNavbar() {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  }
   window.addEventListener('scroll', updateNavbar, { passive: true });
   updateNavbar();
 
-  const setMenu = open => {
+  // ---------- 4. Menu hamburger (mobile) ----------
+  function setMenu(open) {
     navMenu.classList.toggle('open', open);
     navbar.classList.toggle('menu-open', open);
     menuToggle.setAttribute('aria-expanded', open);
     menuToggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
-    menuToggle.innerHTML = `<i data-lucide="${open ? 'x' : 'menu'}"></i>`;
+
+    // Ganti ikon: menu <-> x
+    menuToggle.innerHTML = '<i data-lucide="' + (open ? 'x' : 'menu') + '"></i>';
     initIcons();
-  };
+  }
 
-  menuToggle.addEventListener('click', () => setMenu(!navMenu.classList.contains('open')));
-  navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
-  document.addEventListener('keydown', event => event.key === 'Escape' && setMenu(false));
+  menuToggle.addEventListener('click', function () {
+    setMenu(!navMenu.classList.contains('open'));
+  });
 
+  // Tutup menu setelah salah satu link (termasuk tombol Explore) diklik
+  navMenu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      setMenu(false);
+    });
+  });
+
+  // Tutup menu dengan tombol Escape
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') setMenu(false);
+  });
+
+  // ---------- 5. Menu menandai section yang sedang dilihat ----------
   if ('IntersectionObserver' in window) {
-    const sectionObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        navLinks.forEach(link => {
-          link.classList.toggle('active', link.hash === `#${entry.target.id}`);
-        });
+    var sectionObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var id = entry.target.id;
+          navLinks.forEach(function (link) {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+          });
+        }
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
 
-    sections.forEach(section => sectionObserver.observe(section));
+    sections.forEach(function (section) {
+      sectionObserver.observe(section);
+    });
 
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
+    // ---------- 6. Animasi muncul saat digulir ----------
+    var revealObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
+          observer.unobserve(entry.target); // cukup sekali
         }
       });
     }, { threshold: 0.12 });
 
-    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      revealObserver.observe(el);
+    });
   } else {
-    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    // Browser lama: langsung tampilkan semua
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      el.classList.add('visible');
+    });
   }
 
-  document.querySelector('#year').textContent = new Date().getFullYear();
+  // ---------- 7. Footer: tahun otomatis ----------
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-  document.querySelectorAll('.g-item img, .about-photo img').forEach(img => {
-    img.addEventListener('error', () => img.style.display = 'none');
+  // ---------- 8. Cadangan jika foto galeri gagal dimuat ----------
+  document.querySelectorAll('.g-item img, .about-photo img').forEach(function (img) {
+    img.addEventListener('error', function () {
+      img.style.display = 'none'; // sembunyikan gambar rusak, latar gelap tetap rapi
+    });
   });
+
 });

@@ -1,23 +1,24 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description"
-    content="Borobudur Explore - Memperkenalkan Candi Borobudur, Magelang, Jawa Tengah, Indonesia.">
+  <meta name="description" content="Borobudur Explore - Memperkenalkan Candi Borobudur, Magelang, Jawa Tengah, Indonesia.">
   <title>Borobudur Explore</title>
 
+  <!-- Google Fonts: Playfair Display (heading) & Plus Jakarta Sans (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
+
+  <!-- Lucide Icons (CDN). Jika gagal dimuat, website tetap berfungsi tanpa ikon. -->
   <script src="https://unpkg.com/lucide@latest" defer></script>
 </head>
-
 <body>
+
+  <!-- ==================== NAVBAR (sticky) ==================== -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#home" class="logo">BOROBUDUR</a>
@@ -39,43 +40,71 @@
   </header>
 
   <main>
+
+    <!-- ==================== HERO ==================== -->
     <section class="hero" id="home">
       <div class="hero-overlay"></div>
       <div class="container hero-content">
         <p class="eyebrow">Magelang &middot; Jawa Tengah &middot; Indonesia</p>
         <h1>Discover the Timeless <em>Beauty</em> of Borobudur</h1>
         <p class="hero-sub">A magnificent journey into the world's largest Buddhist temple.</p>
-        <a href="#about" class="btn btn-gold">Explore <i data-lucide="arrow-down"></i></a>
+        <a href="#about" class="btn btn-gold">
+          Explore <i data-lucide="arrow-down"></i>
+        </a>
       </div>
     </section>
 
+    <!-- ==================== ABOUT ==================== -->
     <section class="section" id="about">
       <div class="container about-grid">
         <div class="about-text reveal">
           <p class="eyebrow eyebrow-dark">About</p>
           <h2>Sebuah mahakarya dari batu</h2>
-          <p>Candi Borobudur dibangun pada abad ke-8 hingga ke-9 oleh Wangsa Syailendra. Candi Buddha Mahayana ini
-            diperkirakan didirikan oleh Raja Samaratungga.</p>
-          <p>Setelah lama terbengkalai, Borobudur dipugar pada abad ke-20. Pada 1991, UNESCO menetapkannya sebagai Situs
-            Warisan Dunia.</p>
+          <p>
+            Candi Borobudur dibangun pada abad ke-8 hingga ke-9 Masehi (sekitar tahun 800 M)
+            pada masa Wangsa Syailendra, penganut agama Buddha Mahayana.
+            Tidak ada catatan tertulis yang menjelaskan secara pasti siapa yang membangunnya;
+            para ahli menentukan usianya dengan membandingkan relief dan prasasti.
+            Berdasarkan Prasasti Karangtengah dan Tri Tepusan, J.G. de Casparis memperkirakan
+            pendirinya adalah raja Mataram bernama Samaratungga.
+          </p>
+          <p>
+            Setelah ditinggalkan pada abad ke-10, candi ini perlahan tertutup tanah vulkanik
+            dan tumbuhan. Ia kemudian dipugar, antara lain oleh Theodoor van Erp (1911), dan
+            direstorasi besar-besaran pada 1970-an hingga 1980-an dengan dukungan UNESCO.
+            Pada 1991, Borobudur ditetapkan sebagai Situs Warisan Dunia UNESCO.
+          </p>
         </div>
 
         <figure class="about-photo reveal">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/20190415_151338ah.jpg?width=1000"
-            alt="Candi Borobudur" loading="lazy">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/20190415_151338ah.jpg?width=1000" alt="Candi Borobudur" loading="lazy">
         </figure>
       </div>
     </section>
 
+    <!-- Angka penting -->
     <section class="facts" aria-label="Fakta Borobudur">
       <div class="container facts-grid">
-        <div class="fact reveal"><strong>2.672</strong><span>Panel relief</span></div>
-        <div class="fact reveal"><strong>504</strong><span>Arca Buddha</span></div>
-        <div class="fact reveal"><strong>72</strong><span>Stupa berlubang</span></div>
-        <div class="fact reveal"><strong>1991</strong><span>Warisan Dunia UNESCO</span></div>
+        <div class="fact reveal">
+          <strong>2.672</strong>
+          <span>Panel relief</span>
+        </div>
+        <div class="fact reveal">
+          <strong>504</strong>
+          <span>Arca Buddha</span>
+        </div>
+        <div class="fact reveal">
+          <strong>72</strong>
+          <span>Stupa berlubang</span>
+        </div>
+        <div class="fact reveal">
+          <strong>1991</strong>
+          <span>Warisan Dunia UNESCO</span>
+        </div>
       </div>
     </section>
 
+    <!-- Keunikan -->
     <section class="section section-tight" id="unique">
       <div class="container">
         <div class="section-head reveal">
@@ -86,22 +115,23 @@
           <article class="feature reveal">
             <i data-lucide="layers"></i>
             <h3>Struktur Bertingkat</h3>
-            <p>Enam teras persegi dan tiga pelataran melingkar mengelilingi stupa induk.</p>
+            <p>Enam teras berbentuk bujur sangkar yang di atasnya terdapat tiga pelataran melingkar, dimahkotai satu stupa induk di puncak.</p>
           </article>
           <article class="feature reveal">
             <i data-lucide="book-open"></i>
             <h3>Relief Buddha Terlengkap</h3>
-            <p>2.672 panel relief menghiasi dinding candi dan menceritakan ajaran Buddha.</p>
+            <p>Dinding candi dihiasi 2.672 panel relief. Borobudur dikenal memiliki koleksi relief Buddha terlengkap dan terbanyak di dunia.</p>
           </article>
           <article class="feature reveal">
             <i data-lucide="circle-dot"></i>
             <h3>72 Stupa Berlubang</h3>
-            <p>Tiga barisan stupa berlubang mengelilingi stupa induk, masing-masing berisi arca Buddha.</p>
+            <p>Stupa induk dikelilingi tiga barisan melingkar stupa berlubang, masing-masing berisi arca Buddha yang duduk bersila.</p>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- ==================== GALLERY ==================== -->
     <section class="section section-dark" id="gallery">
       <div class="container">
         <div class="section-head reveal">
@@ -111,63 +141,68 @@
 
         <div class="gallery">
           <figure class="g-item g-1 reveal">
-            <img
-              src="https://commons.wikimedia.org/wiki/Special:FilePath/Borobudur-Temple-Park_Indonesia_Stupas-of-Borobudur-03.jpg?width=1200"
-              alt="Stupa-stupa Candi Borobudur" loading="lazy">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Borobudur-Temple-Park_Indonesia_Stupas-of-Borobudur-03.jpg?width=1200" alt="Stupa-stupa Candi Borobudur" loading="lazy">
             <figcaption>Stupa Borobudur</figcaption>
           </figure>
           <figure class="g-item g-2 reveal">
-            <img
-              src="https://commons.wikimedia.org/wiki/Special:FilePath/Buddha_facing_the_jungle,_Borobudur,_Java,_Indonesia_(41155347705).jpg?width=900"
-              alt="Arca Buddha menghadap hutan di Borobudur" loading="lazy">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Buddha_facing_the_jungle,_Borobudur,_Java,_Indonesia_(41155347705).jpg?width=900" alt="Arca Buddha menghadap hutan di Borobudur" loading="lazy">
             <figcaption>Arca Buddha</figcaption>
           </figure>
           <figure class="g-item g-3 reveal">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Wisatawan_Domestic_di_Borobudur.jpg?width=900"
-              alt="Wisatawan di Candi Borobudur" loading="lazy">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Wisatawan_Domestic_di_Borobudur.jpg?width=900" alt="Wisatawan di Candi Borobudur" loading="lazy">
             <figcaption>Wisatawan di Borobudur</figcaption>
           </figure>
           <figure class="g-item g-4 reveal">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/20190415_151546al.jpg?width=800"
-              alt="Suasana kawasan Candi Borobudur" loading="lazy">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/20190415_151546al.jpg?width=800" alt="Suasana kawasan Candi Borobudur" loading="lazy">
             <figcaption>Suasana Kawasan Candi</figcaption>
           </figure>
           <figure class="g-item g-5 reveal">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/20190415_151806b.jpg?width=800"
-              alt="Sudut Candi Borobudur" loading="lazy">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/20190415_151806b.jpg?width=800" alt="Sudut Candi Borobudur" loading="lazy">
             <figcaption>Sudut Candi</figcaption>
           </figure>
           <figure class="g-item g-6 reveal">
-            <img
-              src="https://commons.wikimedia.org/wiki/Special:FilePath/Borobudur_-_a_mountain_between_two_stupas.jpg?width=800"
-              alt="Gunung di antara dua stupa Borobudur" loading="lazy">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Borobudur_-_a_mountain_between_two_stupas.jpg?width=800" alt="Gunung di antara dua stupa Borobudur" loading="lazy">
             <figcaption>Di antara dua stupa</figcaption>
           </figure>
         </div>
+
+        <p class="credit">Foto: Wikimedia Commons.</p>
       </div>
     </section>
 
+    <!-- ==================== LOCATION ==================== -->
     <section class="section" id="location">
       <div class="container location-grid">
         <div class="reveal">
           <p class="eyebrow eyebrow-dark">Location</p>
           <h2>Temukan Borobudur</h2>
-          <p class="muted">Borobudur berada sekitar 25 km dari Yogyakarta. Cek situs resmi untuk informasi tiket dan jam
-            buka terbaru.</p>
+          <p class="muted">
+            Candi Borobudur berada sekitar 25 km di barat laut Kota Yogyakarta.
+            Jam buka dan harga tiket dapat berubah, jadi sebaiknya dicek lebih dulu
+            di situs resmi pengelola sebelum berkunjung.
+          </p>
         </div>
 
         <div class="location-card reveal">
           <i data-lucide="map-pin"></i>
           <h3>Taman Wisata Candi Borobudur</h3>
-          <address>Jl. Badrawati, Kw. Candi Borobudur,<br>Kec. Borobudur, Kabupaten Magelang,<br>Jawa Tengah, Indonesia
+          <address>
+            Jl. Badrawati, Kw. Candi Borobudur,<br>
+            Kec. Borobudur, Kabupaten Magelang,<br>
+            Jawa Tengah, Indonesia
           </address>
-          <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&query=Candi+Borobudur+Magelang"
-            target="_blank" rel="noopener">Buka Google Maps <i data-lucide="external-link"></i></a>
+          <a class="btn btn-dark"
+             href="https://www.google.com/maps/search/?api=1&query=Candi+Borobudur+Magelang"
+             target="_blank" rel="noopener">
+            Buka Google Maps <i data-lucide="external-link"></i>
+          </a>
         </div>
       </div>
     </section>
+
   </main>
 
+  <!-- ==================== FOOTER ==================== -->
   <footer class="footer">
     <div class="container footer-inner">
       <a href="#home" class="logo">BOROBUDUR</a>
@@ -177,5 +212,4 @@
 
   <script src="script.js"></script>
 </body>
-
 </html>
